@@ -18,8 +18,12 @@ final class CommandImplementationDiscovery {
    */
   static List<DiscoveredCommand> discover(Path repositoryRoot) throws IOException {
     try (ScanResult scanResult =
-        new ClassGraph().acceptPackages("com.streamconverter").enableClassInfo().scan()) {
-      return scanResult.getClassesImplementing(IStreamCommand.class).stream()
+        new ClassGraph()
+            .enableClasspath()
+            .acceptPackages("com.streamconverter")
+            .enableClassInfo()
+            .scan()) {
+      return scanResult.getAllClassesImplementing(IStreamCommand.class).stream()
           .filter(ci -> !ci.isAbstract() && !ci.getName().contains("$"))
           .sorted(Comparator.comparing(ci -> ci.getName()))
           .map(ci -> new DiscoveredCommand(ci.getName(), ci.getSimpleName()))

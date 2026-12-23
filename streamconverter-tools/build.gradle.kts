@@ -46,7 +46,7 @@ dependencies {
     
     // JSON processing with Jackson
     // jackson-annotations は Spring Boot BOM が 2.20 に固定するため明示的に 2.21 を指定
-    implementation("com.fasterxml.jackson.core:jackson-core:2.23.0")
+    implementation("com.fasterxml.jackson.core:jackson-core:2.23.1")
     implementation("com.fasterxml.jackson.core:jackson-databind:2.23.0")
     implementation("com.fasterxml.jackson.core:jackson-annotations:2.23")
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.23.0")

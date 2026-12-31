@@ -25,8 +25,8 @@ dependencies {
     implementation(project(":streamconverter-core"))
 
     // Logging
-    implementation("ch.qos.logback:logback-core:1.6.8")
-    implementation("ch.qos.logback:logback-classic:1.6.8")
+    implementation("ch.qos.logback:logback-core:1.6.10")
+    implementation("ch.qos.logback:logback-classic:1.6.10")
 
     // HikariCP connection pool
     implementation("com.zaxxer:HikariCP:7.1.0")
@@ -41,7 +41,7 @@ dependencies {
     testImplementation("org.mockito:mockito-junit-jupiter:5.25.0")
 
     // H2 in-memory database for testing
-    testImplementation("com.h2database:h2:2.5.252")
+    testImplementation("com.h2database:h2:2.6.260")
 }
 
 tasks.test {
